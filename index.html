@@ -4,6 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5LC7P3MK');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9T7PF5CJXJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9T7PF5CJXJ');
+    </script>
+
     <base id="site-base" href="/">
     <title>Brubis Decor | Decoração de Festas em Presidente Prudente - SP</title>
     <meta name="description"
@@ -29,8 +53,8 @@
     <meta property="og:url" content="https://brubisdecor.com.br/">
     <meta property="og:image" content="https://brubisdecor.com.br/imgs/bruna3.jpeg">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1600">
-    <meta property="og:image:height" content="1068">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="801">
     <meta property="og:image:alt"
         content="Brubis Decor — Decoração de festas infantis, batizados e eventos em Presidente Prudente - SP">
 
@@ -124,6 +148,9 @@
             window.location.hostname.endsWith('.github.io') ? '/brubisdecor/' : '/';
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/brand/favicon-flor.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
     <script>
         (() => {
             let savedTheme = null;
@@ -149,6 +176,10 @@
 </head>
 
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LC7P3MK" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <!-- ==========================================================================
          CABEÇALHO / NAVEGAÇÃO
@@ -158,22 +189,22 @@
         <div class="container mx-auto px-3 br-sm-px-6 br-lg-px-8">
             <div class="d-flex justify-content-between align-items-center br-h-20">
 
-                <a href="./" class="d-flex align-items-center" aria-label="Brubis Decor - início">
-                    <img src="logos/logo.png" class="brand-logo-image" alt="">
+                <a href="#inicio" class="d-flex align-items-center" aria-label="Brubis Decor - início">
+                    <img src="logos/logo.png" width="112" height="112" decoding="async" class="brand-logo-image" alt="">
                 </a>
 
                 <!-- Navegação Desktop -->
                 <nav class="d-none d-md-flex align-items-center br-space-x-8 br-text-sm fw-medium brand-text-muted">
-                    <a href="./" class="br-hover-text-c99288 br-transition-colors">Início</a>
-                    <a href="sobre" class="br-hover-text-c99288 br-transition-colors">Quem Somos?</a>
-                    <a href="como-funciona" class="br-hover-text-c99288 br-transition-colors">Como funciona</a>
-                    <a href="portfolio" class="br-hover-text-c99288 br-transition-colors">Portfólio</a>
-                    <a href="depoimentos" class="br-hover-text-c99288 br-transition-colors">Feedbacks</a>
-                    <a href="contato" class="br-hover-text-c99288 br-transition-colors">Fale Conosco</a>
+                    <a href="#inicio" class="br-hover-text-c99288 br-transition-colors">Início</a>
+                    <a href="#sobre" class="br-hover-text-c99288 br-transition-colors">Quem Somos?</a>
+                    <a href="#como-funciona" class="br-hover-text-c99288 br-transition-colors">Como funciona</a>
+                    <a href="#portfolio" class="br-hover-text-c99288 br-transition-colors">Portfólio</a>
+                    <a href="#depoimentos" class="br-hover-text-c99288 br-transition-colors">Feedbacks</a>
+                    <a href="#contato" class="br-hover-text-c99288 br-transition-colors">Fale Conosco</a>
                 </nav>
 
                 <div class="social-links d-none d-lg-flex" aria-label="Redes sociais">
-                    <a href="https://www.instagram.com/brubis_decor?bqrl=aXN2dDg1a3U1NzNj" target="_blank"
+                    <a href="https://www.instagram.com/brubis_decor" target="_blank"
                         rel="noopener noreferrer" aria-label="Instagram Brubis Decor" title="Instagram"
                         class="social-link">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -190,7 +221,7 @@
                             </path>
                         </svg>
                     </a>
-                    <a href="contato" data-whatsapp-link
+                    <a href="#contato" data-whatsapp-link
                         aria-label="WhatsApp Brubis Decor" title="WhatsApp" class="social-link">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path
@@ -215,7 +246,7 @@
                             <path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
                         </svg>
                     </button>
-                    <a href="contato"
+                    <a href="#contato"
                         class="d-none d-sm-inline-flex align-items-center gap-2 br-px-5 br-py-2-5 rounded-pill brand-bg-rose br-hover-bg-b4796f br-text-sm fw-medium shadow-sm br-hover-shadow br-transition-all">
                         <svg class="br-w-4 br-h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -240,21 +271,21 @@
         <!-- Menu Mobile Dropdown -->
         <div id="mobile-menu"
             class="d-none d-md-none brand-bg-cream border-bottom brand-border-rose-light px-4 py-3 d-flex flex-column br-space-y-3">
-            <a href="./" class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Início</a>
-            <a href="sobre" class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Quem
+            <a href="#inicio" class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Início</a>
+            <a href="#sobre" class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Quem
                 Somos?</a>
-            <a href="como-funciona"
+            <a href="#como-funciona"
                 class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Como funciona</a>
-            <a href="portfolio"
+            <a href="#portfolio"
                 class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Portfólio</a>
-            <a href="depoimentos"
+            <a href="#depoimentos"
                 class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Feedbacks</a>
-            <a href="contato" class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Fale
+            <a href="#contato" class="d-block py-2 br-text-base fw-medium brand-text-ink br-hover-text-c99288">Fale
                 Conosco</a>
 
             <!-- Redes Sociais -->
             <div class="social-links mobile-social-links" aria-label="Redes sociais">
-                <a href="https://www.instagram.com/brubis_decor?bqrl=aXN2dDg1a3U1NzNj" target="_blank"
+                <a href="https://www.instagram.com/brubis_decor" target="_blank"
                     rel="noopener noreferrer" aria-label="Instagram Brubis Decor" title="Instagram" class="social-link">
                     <svg class="br-w-4 br-h-4" fill="currentColor" viewBox="0 0 24 24">
                         <path
@@ -269,7 +300,7 @@
                         </path>
                     </svg>
                 </a>
-                <a href="contato" data-whatsapp-link
+                <a href="#contato" data-whatsapp-link
                     aria-label="WhatsApp Brubis Decor" title="WhatsApp" class="social-link">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -280,7 +311,7 @@
             </div>
 
             <div class="pt-2">
-                <a href="contato" class="d-block text-center w-100 br-py-3 rounded-pill brand-bg-rose fw-medium">
+                <a href="#contato" class="d-block text-center w-100 br-py-3 rounded-pill brand-bg-rose fw-medium">
                     Agendar Projeto
                 </a>
             </div>
@@ -326,14 +357,15 @@
                         <!-- Parágrafo de Apoio -->
                         <p
                             class="br-text-base br-sm-text-lg brand-text-muted br-leading-relaxed br-max-w-xl mx-auto mx-lg-0">
-                            Criamos decorações afetivas, lúdicas e personalizadas que acolhem memórias inesquecíveis. Do
-                            projeto ao último detalhe, transformamos o seu ambiente.
+                            Criamos decorações afetivas, lúdicas e personalizadas em Presidente Prudente e região do
+                            Oeste Paulista que acolhem memórias inesquecíveis. Do projeto ao último detalhe,
+                            transformamos o seu ambiente.
                         </p>
 
                         <!-- Botões de Ação (Igual à referência) -->
                         <div
                             class="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-lg-start gap-3 pt-2">
-                            <a href="contato"
+                            <a href="#contato"
                                 class="w-100 br-sm-w-auto d-inline-flex align-items-center justify-content-center br-gap-2-5 br-px-7 br-py-3-5 rounded-pill brand-bg-rose br-hover-bg-b4796f fw-medium br-shadow-md br-shadow-c99288-20 br-transition-all br-transform br-hover-translate-y-0-5">
                                 <span>Solicitar Orçamento</span>
                                 <svg class="br-w-4 br-h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -342,7 +374,7 @@
                                 </svg>
                             </a>
 
-                            <a href="portfolio"
+                            <a href="#portfolio"
                                 class="w-100 br-sm-w-auto d-inline-flex align-items-center justify-content-center br-gap-3 px-4 br-py-3-5 rounded-pill brand-bg-cream br-hover-bg-f4ede8 brand-text-ink fw-medium border brand-border-rose-light br-transition-all">
                                 <span>Conhecer Projetos</span>
                             </a>
@@ -361,7 +393,8 @@
                                 <!-- ============================================================
                                      ALTERE A IMAGEM PRINCIPAL DO ARCO ABAIXO (substitua o src)
                                      ============================================================ -->
-                                <img src="imgs/bruna3.jpeg" alt="Bruna"
+                                <img src="imgs/bruna3.jpeg" width="1200" height="801" fetchpriority="high" decoding="async"
+                                    alt="Bruna da Brubis Decor em decoração de festa infantil personalizada em Presidente Prudente"
                                     class="w-100 h-100 object-fit-cover br-object-center br-hover-scale-105 br-transition-transform br-duration-700">
                             </div>
 
@@ -392,7 +425,7 @@
         <!-- ==========================================================================
              2. SEÇÃO 1 (SOBRE A MARCA / HISTÓRIA - INSPIRADA NA SEGUNDA DOBRA)
              ========================================================================== -->
-        <section id="secao1" class="br-py-20 br-bg-white-70 border-top border-bottom brand-border-rose-light-40">
+        <section id="sobre" class="br-py-20 br-bg-white-70 border-top border-bottom brand-border-rose-light-40">
             <div class="container mx-auto px-3 br-sm-px-6 br-lg-px-8">
                 <div class="row br-row-gap-12 align-items-center">
 
@@ -407,7 +440,8 @@
                             <!-- ============================================================
                                  ALTERE A IMAGEM DA SEÇÃO 1 ABAIXO (substitua o src)
                                  ============================================================ -->
-                            <img src="imgs/bruna2.jpeg" alt="Ambiente decorado com carinho"
+                            <img src="imgs/bruna2.jpeg" width="1200" height="801" loading="lazy" decoding="async"
+                                alt="Decoração afetiva e personalizada assinada pela Brubis Decor em Presidente Prudente"
                                 class="w-100 h-100 object-fit-cover">
                         </div>
                     </div>
@@ -489,7 +523,7 @@
                         </div>
 
                         <div class="br-pt-3">
-                            <a href="como-funciona"
+                            <a href="#como-funciona"
                                 class="d-inline-flex align-items-center gap-2 px-4 br-py-3 rounded-pill brand-bg-rose br-hover-bg-b4796f br-text-sm fw-medium br-transition-colors">
                                 <span>Explorar Serviços</span>
                                 <span>→</span>
@@ -520,7 +554,7 @@
 
                         <article class="service-card service-card--included">
                             <div class="service-card-icon">
-                                <img src="icons/mobiliario.png" alt="Mobiliário e painéis">
+                                <img src="icons/mobiliario.png" width="80" height="80" loading="lazy" decoding="async" alt="Mobiliário e painéis">
                             </div>
                             <h4 class="font-serif-elegant">Mobiliário e Painéis</h4>
                             <p>Mesas temáticas, painéis, suportes e peças do acervo.</p>
@@ -528,7 +562,7 @@
 
                         <article class="service-card service-card--included">
                             <div class="service-card-icon">
-                                <img src="icons/baloes.png" alt="Balões Base">
+                                <img src="icons/baloes.png" width="80" height="80" loading="lazy" decoding="async" alt="Arco de balões">
                             </div>
                             <h4 class="font-serif-elegant">Balões</h4>
                             <p>Arco de balões emoldurando o cenário principal.</p>
@@ -536,7 +570,7 @@
 
                         <article class="service-card service-card--included">
                             <div class="service-card-icon">
-                                <img src="icons/atendimento.png" alt="Atendimento & Curadoria">
+                                <img src="icons/atendimento.png" width="80" height="80" loading="lazy" decoding="async" alt="Atendimento e curadoria">
                             </div>
                             <h4 class="font-serif-elegant">Atendimento & Curadoria</h4>
                             <p>Atendimento on-line e presencial.</p>
@@ -544,7 +578,7 @@
 
                         <article class="service-card service-card--included">
                             <div class="service-card-icon">
-                                <img src="icons/caminhao.png" alt="Caminhão de Entrega">
+                                <img src="icons/caminhao.png" width="80" height="80" loading="lazy" decoding="async" alt="Montagem e desmontagem no local">
                             </div>
                             <h4 class="font-serif-elegant">Montagem e Desmontagem</h4>
                             <p>Equipe própria cuidando de tudo no local do evento.</p>
@@ -560,7 +594,7 @@
                     <div class="service-grid">
                         <article class="service-card service-card--optional">
                             <div class="service-card-icon">
-                                <img src="icons/guirlanda.png" alt="Guirlanda">
+                                <img src="icons/guirlanda.png" width="80" height="80" loading="lazy" decoding="async" alt="Balões gigantes e hall de entrada">
                             </div>
                             <h4 class="font-serif-elegant">Balões Gigantes e Hall de Entrada</h4>
                             <p>Decoração com ou sem balões para o hall de entrada, e balões gigantes.</p>
@@ -568,7 +602,7 @@
 
                         <article class="service-card service-card--optional">
                             <div class="service-card-icon">
-                                <img src="icons/bolofake.png" alt="Bolo Fake">
+                                <img src="icons/bolofake.png" width="80" height="80" loading="lazy" decoding="async" alt="Bolo cenográfico em biscuit">
                             </div>
                             <h4 class="font-serif-elegant">Bolo Cenográfico</h4>
                             <p>Bolo fake decorativo em biscuit.</p>
@@ -576,7 +610,7 @@
 
                         <article class="service-card service-card--optional">
                             <div class="service-card-icon">
-                                <img src="icons/arranjo.png" alt="Arranjo de Flores">
+                                <img src="icons/arranjo.png" width="80" height="80" loading="lazy" decoding="async" alt="Arranjo de flores naturais">
                             </div>
                             <h4 class="font-serif-elegant">Arranjo de Flores Naturais</h4>
                             <p>Arranjos de flores frescas para complementar sua decoração.</p>
@@ -584,7 +618,7 @@
 
                         <article class="service-card service-card--optional">
                             <div class="service-card-icon">
-                                <img src="icons/totens.png" alt="Totens de Decoração">
+                                <img src="icons/totens.png" width="80" height="80" loading="lazy" decoding="async" alt="Totens e tapetes personalizados">
                             </div>
                             <h4 class="font-serif-elegant">Totens e Tapetes Personalizados</h4>
                             <p>Displays e tapetes personalizados a sua escolha.</p>
@@ -595,7 +629,7 @@
                 <aside class="service-cta" aria-label="Solicitar orçamento personalizado">
                     <p>Tem uma ideia especial para sua festa? Vamos conversar e criar uma decoração que tenha a
                         cara do seu evento!</p>
-                    <a class="service-cta-button" href="contato" data-whatsapp-link
+                    <a class="service-cta-button" href="#contato" data-whatsapp-link
                         data-whatsapp-message="Olá! Gostaria de conhecer as opções de decoração e solicitar um orçamento personalizado.">
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path
@@ -611,7 +645,7 @@
         <!-- ==========================================================================
              3. SEÇÃO 2 (SERVIÇOS / SOLUÇÕES COM CARDS EM MINI-ARCO)
              ========================================================================== -->
-        <section id="secao2" class="br-py-20 brand-bg-cream">
+        <section id="portfolio" class="br-py-20 brand-bg-cream">
             <div class="container mx-auto px-3 br-sm-px-6 br-lg-px-8">
 
                 <div class="text-center br-max-w-2xl mx-auto br-mb-16 d-flex flex-column br-space-y-3 reveal">
@@ -622,7 +656,7 @@
                         Festas que ganham <span class="font-fraunces brand-text-rose">vida!</span>
                     </h2>
                     <p class="br-text-sm br-sm-text-base brand-text-muted">
-                        Acesse nosso portfólio e inspire-se!
+                        Explore nossas decorações de festas infantis, batizados e eventos personalizados em Presidente Prudente e região.
                     </p>
                 </div>
 
@@ -687,7 +721,7 @@
         <!-- ==========================================================================
              4. SEÇÃO 3 (DEPOIMENTOS / EXPERIÊNCIAS REAIS)
              ========================================================================== -->
-        <section id="secao3" class="br-py-20 brand-bg-blue-light-45 border-top border-bottom brand-border-blue-25">
+        <section id="depoimentos" class="br-py-20 brand-bg-blue-light-45 border-top border-bottom brand-border-blue-25">
             <div class="container mx-auto px-3 br-sm-px-6 br-lg-px-8">
 
                 <div class="text-center br-max-w-2xl mx-auto br-mb-14 d-flex flex-column br-space-y-3 reveal">
@@ -759,7 +793,7 @@
         <!-- ==========================================================================
              5. SEÇÃO 4 (CHAMADA PARA AÇÃO & CONTATO)
              ========================================================================== -->
-        <section id="secao4" class="br-py-20 brand-bg-cream">
+        <section id="contato" class="br-py-20 brand-bg-cream">
             <div class="container container-narrow mx-auto px-3 br-sm-px-6 br-lg-px-8 reveal">
                 <div
                     class="position-relative br-rounded-36px br-bg-gradient-to-br br-p-8 br-sm-p-12 br-lg-p-16 border brand-border-rose-light shadow-sm overflow-hidden">
@@ -863,9 +897,14 @@
          ========================================================================== -->
     <footer class="brand-bg-cream border-top brand-border-rose-light-50 py-3">
         <div class="container mx-auto px-3 br-sm-px-6 br-lg-px-8">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
 
-                <img src="logos/logo.png" class="brand-logo-image brand-logo-image--footer" alt="Brubis Decor">
+                <img src="logos/logo.png" width="60" height="60" loading="lazy" decoding="async"
+                    class="brand-logo-image brand-logo-image--footer" alt="Brubis Decor">
+
+                <p class="m-0 text-center text-md-end br-text-xs brand-text-muted">
+                    Decoração de festas infantis, batizados e eventos em Presidente Prudente – SP e região do Oeste Paulista.
+                </p>
 
             </div>
 
@@ -877,7 +916,7 @@
         </div>
     </footer>
 
-    <a id="btn-whatsapp-custom" href="contato" data-whatsapp-link class="whatsapp-float-btn"
+    <a id="btn-whatsapp-custom" href="#contato" data-whatsapp-link class="whatsapp-float-btn"
         aria-label="Fale conosco pelo WhatsApp">
         <!-- Ícone oficial do WhatsApp em vetor -->
         <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">

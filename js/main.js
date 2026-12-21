@@ -82,32 +82,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const siteBasePath = new URL(document.getElementById('site-base').href).pathname;
     const sectionRoutes = new Map([
         ['/', 'inicio'],
-        ['/sobre', 'secao1'],
+        ['/sobre', 'sobre'],
         ['/como-funciona', 'como-funciona'],
-        ['/portfolio', 'secao2'],
-        ['/depoimentos', 'secao3'],
-        ['/contato', 'secao4']
+        ['/portfolio', 'portfolio'],
+        ['/depoimentos', 'depoimentos'],
+        ['/contato', 'contato']
     ]);
 
-    const routeFromPath = pathname => {
-        const localPath = pathname.startsWith(siteBasePath)
-            ? `/${pathname.slice(siteBasePath.length)}`
-            : pathname;
-        return localPath.replace(/\/+$/, '') || '/';
+    const routeFromHash = hash => {
+        const cleanId = (hash || '').replace(/^#/, '');
+        if (!cleanId || cleanId === 'inicio') {
+            return '/';
+        }
+        return sectionRoutes.has(`/${cleanId}`) ? `/${cleanId}` : '/';
     };
 
-    const pathForRoute = route => route === '/'
+    const urlForRoute = route => route === '/'
         ? siteBasePath
-        : `${siteBasePath}${route.slice(1)}`;
+        : `${siteBasePath}#${sectionRoutes.get(route)}`;
 
     const scrollToRoute = (route, updateHistory = false, behavior = 'smooth') => {
         const destination = sectionRoutes.has(route) ? route : '/';
         if (updateHistory) {
-            window.history.pushState(null, '', pathForRoute(destination));
+            window.history.pushState(null, '', urlForRoute(destination));
         }
 
         const section = document.getElementById(sectionRoutes.get(destination));
-        if (destination === '/') {
+        if (destination === '/' || !section) {
             window.scrollTo({ top: 0, behavior });
         } else {
             section.scrollIntoView({ behavior, block: 'start' });
@@ -117,26 +118,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const requestedRoute = new URLSearchParams(window.location.search).get('route');
     if (requestedRoute) {
         const destination = sectionRoutes.has(requestedRoute) ? requestedRoute : '/';
-        window.history.replaceState(null, '', pathForRoute(destination));
+        window.history.replaceState(null, '', urlForRoute(destination));
         scrollToRoute(destination, false, 'auto');
-    } else {
-        const currentRoute = routeFromPath(window.location.pathname);
-        if (currentRoute !== '/') {
-            scrollToRoute(currentRoute, false, 'auto');
+    } else if (window.location.hash) {
+        const hashRoute = routeFromHash(window.location.hash);
+        if (hashRoute !== '/') {
+            scrollToRoute(hashRoute, false, 'auto');
         }
     }
 
-    document.querySelectorAll('a[href]').forEach(link => {
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
         if (link.hasAttribute('data-whatsapp-link')) {
             return;
         }
 
-        const url = new URL(link.href);
-        if (url.origin !== window.location.origin) {
-            return;
-        }
-
-        const route = routeFromPath(url.pathname);
+        const targetId = link.getAttribute('href').slice(1);
+        const route = targetId === 'inicio' ? '/' : `/${targetId}`;
         if (!sectionRoutes.has(route)) {
             return;
         }
@@ -147,8 +144,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    window.addEventListener('popstate', () => {
-        scrollToRoute(routeFromPath(window.location.pathname), false, 'auto');
+    window.addEventListener('hashchange', () => {
+        scrollToRoute(routeFromHash(window.location.hash), false, 'auto');
     });
 
     const contactForm = document.getElementById('contact-form');
@@ -235,17 +232,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 'flores1.jpeg',
                 'flores2.jpeg',
                 'flores3.jpeg',
-                'WhatsApp Image 2026-12-15 at 16.53.35.jpeg',
-                'WhatsApp Image 2026-12-15 at 16.53.36.jpeg',
-                'WhatsApp Image 2026-12-15 at 16.53.36 (1).jpeg',
-                'WhatsApp Image 2026-12-15 at 16.53.36 (2).jpeg'
+                'flores4.jpeg',
+                'flores5.jpeg',
+                'flores6.jpeg',
+                'flores7.jpeg'
             ] },
             { title: 'Volta ao Sol', photos: [
-                'WhatsApp Image 2026-12-15 at 16.54.04.jpeg',
-                'WhatsApp Image 2026-12-15 at 16.54.04 (1).jpeg',
-                'WhatsApp Image 2026-12-15 at 16.54.05.jpeg',
-                'WhatsApp Image 2026-12-15 at 16.54.05 (1).jpeg',
-                'WhatsApp Image 2026-12-15 at 16.54.05 (2).jpeg'
+                'volta-ao-sol1.jpeg',
+                'volta-ao-sol2.jpeg',
+                'volta-ao-sol3.jpeg',
+                'volta-ao-sol4.jpeg',
+                'volta-ao-sol5.jpeg'
             ] },
             { title: 'Festa de Menino', photos: ['menino1.jpeg', 'menino2.jpeg', 'menino3.jpeg'] },
             { title: 'Minnie', photos: ['minnie1.jpeg', 'minnie2.jpeg', 'minnie3.jpeg', 'minnie4.jpeg', 'minnie5.jpeg', 'minniehall1.jpeg', 'minniehall2.jpeg', 'minniehall3.jpeg'] },
@@ -354,7 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.setAttribute('aria-label', `Abrir álbum ${album.title}, ${album.photos.length} fotos`);
             cover.className = 'album-card-cover';
             image.src = imagePath(album.photos[0]);
-            image.alt = '';
+            image.alt = `Decoração tema ${album.title} — Brubis Decor`;
             image.loading = index < 3 ? 'eager' : 'lazy';
             image.decoding = 'async';
             details.className = 'album-card-details';
