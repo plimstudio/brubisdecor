@@ -8,9 +8,7 @@
 </head>
 <body>
     <script>
-        const siteBasePath = window.location.hostname.endsWith('.github.io')
-            ? '/brubisdecor/'
-            : '/';
+        const siteBasePath = '/';
         const route = `/${window.location.pathname.slice(siteBasePath.length).replace(/^\/+|\/+$/g, '')}` || '/';
         const query = new URLSearchParams(window.location.search);
         query.set('route', route);

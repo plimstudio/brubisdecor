@@ -79,7 +79,8 @@ document.addEventListener('DOMContentLoaded', () => {
         reveals.forEach(element => revealOnScroll.observe(element));
     }
 
-    const siteBasePath = new URL(document.getElementById('site-base').href).pathname;
+    const siteBaseEl = document.getElementById('site-base');
+    const siteBasePath = siteBaseEl ? new URL(siteBaseEl.href).pathname : '/';
     const sectionRoutes = new Map([
         ['/', 'inicio'],
         ['/sobre', 'sobre'],
@@ -265,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let activePhotoIndex = 0;
         let activePhotoTrigger;
 
-        const imagePath = filename => `imgs/${encodeURIComponent(filename)}`;
+        const imagePath = filename => `/imgs/${encodeURIComponent(filename)}`;
 
         const showPhoto = (index, focusBackButton = false) => {
             if (!activeAlbum || index < 0 || index >= activeAlbum.photos.length) {
